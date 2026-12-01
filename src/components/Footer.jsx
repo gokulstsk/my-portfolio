@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Linkedin, Github, ArrowUp, Copy, Check, Send, Sparkles, MessageSquare, Terminal } from "lucide-react";
+import { Mail, Linkedin, Github, ArrowUp, Copy, Check, Send, Sparkles, Radio } from "lucide-react";
 
 const Footer = () => {
   const [copied, setCopied] = useState(false);
@@ -17,54 +17,52 @@ const Footer = () => {
   return (
     <footer id="contact" className="footer-wrapper">
       <div className="section-container">
-        {/* Liquid Glass macOS Window Island */}
-        <div className="macos-liquid-island">
-          {/* macOS Window Titlebar */}
-          <div className="macos-island-titlebar">
-            <div className="macos-traffic-lights">
-              <span className="macos-dot macos-dot-close" title="Close"></span>
-              <span className="macos-dot macos-dot-minimize" title="Minimize"></span>
-              <span className="macos-dot macos-dot-zoom" title="Zoom"></span>
+        {/* iOS 27 Liquid Glass Connect Sheet */}
+        <div className="ios-connect-sheet ios-specular">
+          <div className="ios-sheet-header">
+            <div className="ios-sheet-title">
+              <Radio size={14} />
+              <span>Connect · Reach Out & Network</span>
             </div>
 
-            <div className="macos-island-title">
-              <Terminal size={13} className="macos-title-icon" />
-              <span>connect.app — Reach Out & Network</span>
-            </div>
+            <div className="ios-sheet-grabber" aria-hidden="true"></div>
 
-            <div className="macos-island-status">
-              <span className="macos-pulse-mini"></span>
+            <div className="ios-sheet-status">
+              <span className="ios-pulse-mini"></span>
               <span>Network: Active</span>
             </div>
           </div>
 
-          {/* Island Body (Split Grid) */}
-          <div className="macos-island-body">
+          <div className="ios-sheet-body">
             {/* Left: Message & Contact Triggers */}
-            <div className="macos-island-intro">
-              <div className="macos-status-pill">
+            <div className="ios-sheet-intro">
+              <div className="ios-eyebrow-pill">
                 <div className="status-dot-pulse"></div>
                 <span>Available for Full-Time Roles & Collaborations</span>
               </div>
 
-              <h2 className="macos-island-heading">
-                Let’s build scalable systems <span className="macos-heading-accent">together.</span>
+              <h2 className="ios-sheet-heading">
+                Let’s build scalable systems{" "}
+                <span className="ios-heading-accent">together.</span>
               </h2>
 
-              <p className="macos-island-desc">I am actively open to discussing full-time software engineering roles, high-throughput web platforms, and workflow automation opportunities. Feel free to reach out directly.</p>
+              <p className="ios-sheet-desc">
+                I am actively open to discussing full-time software engineering roles,
+                high-throughput web platforms, and workflow automation opportunities.
+                Feel free to reach out directly.
+              </p>
 
-              {/* Quick Contact Action Pills */}
-              <div className="macos-contact-actions">
-                <a href="mailto:gokulstsk@gmail.com" className="macos-btn-primary">
+              <div className="ios-contact-actions">
+                <a href="mailto:gokulstsk@gmail.com" className="ios-btn-primary">
                   <Send size={16} />
                   <span>Send Message</span>
                 </a>
 
-                <button className="macos-btn-glass" onClick={copyEmail} title="Copy Email to Clipboard">
+                <button className="ios-btn-glass" onClick={copyEmail} title="Copy Email to Clipboard">
                   {copied ? (
                     <>
-                      <Check size={16} color="#d9fb06" />
-                      <span style={{ color: "var(--accent-primary)" }}> copied!</span>
+                      <Check size={16} />
+                      <span>Copied!</span>
                     </>
                   ) : (
                     <>
@@ -75,58 +73,68 @@ const Footer = () => {
                 </button>
               </div>
 
-              <div className="macos-response-chip">
-                <Sparkles size={13} color="var(--accent-cyan)" />
+              <div className="ios-response-chip">
+                <Sparkles size={13} />
                 <span>Typical response time: within 24 hours</span>
               </div>
             </div>
 
-            {/* Right: macOS Liquid Glass Dock Tiles */}
-            <div className="macos-island-dock">
-              <a href="https://www.linkedin.com/in/gokulstsk/" target="_blank" rel="noopener noreferrer" className="macos-dock-tile">
-                <div className="macos-dock-tile-icon macos-icon-linkedin">
+            {/* Right: iOS App Icon Dock Tiles */}
+            <div className="ios-dock-list">
+              <a
+                href="https://www.linkedin.com/in/gokulstsk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-dock-tile"
+              >
+                <div className="ios-dock-tile-icon ios-icon-navy">
                   <Linkedin size={22} />
                 </div>
-                <div className="macos-dock-tile-info">
-                  <div className="macos-dock-tile-title">LinkedIn</div>
-                  <div className="macos-dock-tile-sub">Professional Network · in/gokulstsk</div>
+                <div className="ios-dock-tile-info">
+                  <div className="ios-dock-tile-title">LinkedIn</div>
+                  <div className="ios-dock-tile-sub">Professional Network · in/gokulstsk</div>
                 </div>
-                <span className="macos-dock-tile-arrow">↗</span>
+                <span className="ios-dock-tile-arrow">↗</span>
               </a>
 
-              <a href="https://github.com/gokulstsk" target="_blank" rel="noopener noreferrer" className="macos-dock-tile">
-                <div className="macos-dock-tile-icon macos-icon-github">
+              <a
+                href="https://github.com/gokulstsk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ios-dock-tile"
+              >
+                <div className="ios-dock-tile-icon ios-icon-white">
                   <Github size={22} />
                 </div>
-                <div className="macos-dock-tile-info">
-                  <div className="macos-dock-tile-title">GitHub</div>
-                  <div className="macos-dock-tile-sub">Code Repositories · @gokulstsk</div>
+                <div className="ios-dock-tile-info">
+                  <div className="ios-dock-tile-title">GitHub</div>
+                  <div className="ios-dock-tile-sub">Code Repositories · @gokulstsk</div>
                 </div>
-                <span className="macos-dock-tile-arrow">↗</span>
+                <span className="ios-dock-tile-arrow">↗</span>
               </a>
 
-              <a href="mailto:gokulstsk@gmail.com" className="macos-dock-tile">
-                <div className="macos-dock-tile-icon macos-icon-mail">
+              <a href="mailto:gokulstsk@gmail.com" className="ios-dock-tile">
+                <div className="ios-dock-tile-icon ios-icon-black">
                   <Mail size={22} />
                 </div>
-                <div className="macos-dock-tile-info">
-                  <div className="macos-dock-tile-title">Direct Mail</div>
-                  <div className="macos-dock-tile-sub">Inbox · gokulstsk@gmail.com</div>
+                <div className="ios-dock-tile-info">
+                  <div className="ios-dock-tile-title">Direct Mail</div>
+                  <div className="ios-dock-tile-sub">Inbox · gokulstsk@gmail.com</div>
                 </div>
-                <span className="macos-dock-tile-arrow">↗</span>
+                <span className="ios-dock-tile-arrow">↗</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: macOS Glass Capsule */}
-        <div className="macos-footer-bar">
-          <div className="macos-footer-brand">
-            <span className="macos-brand-dot"></span>
+        {/* Bottom Bar: iOS Floating Glass Capsule */}
+        <div className="ios-footer-bar">
+          <div className="ios-footer-brand">
+            <span className="ios-brand-dot"></span>
             <span>© {new Date().getFullYear()} Gokul S · Engineered with React 19 & Webpack 5</span>
           </div>
 
-          <button className="macos-back-to-top" onClick={scrollToTop} aria-label="Back to top">
+          <button className="ios-back-to-top" onClick={scrollToTop} aria-label="Back to top">
             <span>Back to top</span>
             <ArrowUp size={15} />
           </button>

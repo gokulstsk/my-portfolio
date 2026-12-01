@@ -46,7 +46,6 @@ const Header = () => {
     { label: 'Contact', id: 'contact' },
   ];
 
-  // Pre-build desktop and mobile navigation items
   const desktopNavItems = [];
   const mobileNavItems = [];
 
@@ -87,9 +86,10 @@ const Header = () => {
           >
             <div className="logo-badge">GS</div>
             <span className="logo-name">Gokul S</span>
+            <span className="logo-status-dot" aria-hidden="true"></span>
           </button>
 
-          <nav className="desktop-nav">
+          <nav className="desktop-nav" aria-label="Primary Navigation">
             {desktopNavItems}
           </nav>
 
@@ -110,7 +110,7 @@ const Header = () => {
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
             >
-              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -118,7 +118,7 @@ const Header = () => {
 
       {isMobileMenuOpen && (
         <div className="mobile-menu">
-          <nav className="mobile-nav">
+          <nav className="mobile-nav" aria-label="Mobile Navigation">
             {mobileNavItems}
           </nav>
         </div>

@@ -26,7 +26,7 @@ const Expertise = () => {
     }
 
     cards.push(
-      <div key={i} className="expertise-card">
+      <div key={i} className="expertise-card ios-specular">
         <div className="expertise-icon-wrapper">
           <Icon size={26} />
         </div>

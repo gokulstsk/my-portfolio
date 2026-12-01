@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, GraduationCap, TrendingUp } from 'lucide-react';
+import { Briefcase, GraduationCap, TrendingUp, Zap } from 'lucide-react';
 import { mockExperience } from '../data/mock';
 
 const Experience = () => {
@@ -11,7 +11,6 @@ const Experience = () => {
     const Icon = isEducation ? GraduationCap : Briefcase;
     const isLast = idx === mockExperience.length - 1;
 
-    // Top-level description bullets
     const topDescriptions = [];
     if (item.description) {
       for (let d = 0; d < item.description.length; d++) {
@@ -21,7 +20,6 @@ const Experience = () => {
       }
     }
 
-    // Nested roles (e.g. SE2 and SE1 progression)
     const nestedRoleBlocks = [];
     if (item.subItems) {
       for (let r = 0; r < item.subItems.length; r++) {
@@ -56,7 +54,8 @@ const Experience = () => {
 
             {role.highlight && (
               <div className="nested-role-highlight">
-                ⚡ {role.highlight}
+                <Zap size={13} />
+                <span>{role.highlight}</span>
               </div>
             )}
 
@@ -74,7 +73,6 @@ const Experience = () => {
       }
     }
 
-    // Top-level tech stack pills
     const topTechPills = [];
     if (item.techStack) {
       for (let t = 0; t < item.techStack.length; t++) {
@@ -95,7 +93,7 @@ const Experience = () => {
           {!isLast && <div className="timeline-connector"></div>}
         </div>
 
-        <div className="timeline-card">
+        <div className="timeline-card ios-specular">
           <div className="timeline-card-header">
             <div>
               <h3 className="timeline-role-title">{item.title}</h3>

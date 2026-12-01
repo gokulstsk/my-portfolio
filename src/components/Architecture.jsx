@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Workflow, Cpu, ShieldCheck, Layers, Copy, Check, Terminal } from 'lucide-react';
+import { Workflow, Cpu, ShieldCheck, Layers, Copy, Check, Terminal, FileCode2 } from 'lucide-react';
 import { mockArchitectureSnippets } from '../data/mock';
 
 const iconMap = {
@@ -27,7 +27,6 @@ const Architecture = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Pre-build tab elements
   const tabButtons = [];
   for (let i = 0; i < mockArchitectureSnippets.length; i++) {
     const item = mockArchitectureSnippets[i];
@@ -38,7 +37,7 @@ const Architecture = () => {
       <button
         key={item.id}
         onClick={() => setActiveTabId(item.id)}
-        className={`arch-tab-btn ${isActive ? 'active' : ''}`}
+        className={`arch-tab-btn ios-specular ${isActive ? 'active' : ''}`}
       >
         <div className="arch-tab-icon-wrap">
           <IconComponent size={22} />
@@ -52,7 +51,6 @@ const Architecture = () => {
     );
   }
 
-  // Pre-build highlight elements
   const highlightItems = [];
   if (activeSnippet.highlights) {
     for (let i = 0; i < activeSnippet.highlights.length; i++) {
@@ -62,7 +60,6 @@ const Architecture = () => {
     }
   }
 
-  // Pre-build tag elements
   const tagPills = [];
   if (activeSnippet.tags) {
     for (let i = 0; i < activeSnippet.tags.length; i++) {
@@ -90,20 +87,20 @@ const Architecture = () => {
         </div>
 
         <div className="architecture-layout">
-          {/* Left Column: Tab Selector */}
+          {/* Left Column: iOS Split-View Tab Selector */}
           <div className="architecture-tabs-column">
             {tabButtons}
           </div>
 
-          {/* Right Column: Code & Architecture Showcase Window */}
-          <div className="code-preview-window">
+          {/* Right Column: iOS Liquid Glass Code Sheet */}
+          <div className="code-preview-window ios-specular">
             <div className="code-window-header">
-              <div className="window-dots">
-                <span className="dot dot-red"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-green"></span>
+              <div className="ios-file-badge">
+                <FileCode2 size={16} />
+                <span className="window-filename">{activeSnippet.fileName}</span>
+                <span className="ios-lang-pill">{activeSnippet.language}</span>
               </div>
-              <span className="window-filename">{activeSnippet.fileName}</span>
+
               <button
                 className="window-copy-btn"
                 onClick={handleCopyCode}
@@ -111,8 +108,8 @@ const Architecture = () => {
               >
                 {copied ? (
                   <>
-                    <Check size={14} color="#d9fb06" />
-                    <span style={{ color: '#d9fb06' }}>Copied</span>
+                    <Check size={14} />
+                    <span>Copied</span>
                   </>
                 ) : (
                   <>
@@ -130,6 +127,10 @@ const Architecture = () => {
             </div>
 
             <div className="code-window-footer">
+              {activeSnippet.impact && (
+                <p className="arch-impact-note">{activeSnippet.impact}</p>
+              )}
+
               <ul className="arch-highlights-list">
                 {highlightItems}
               </ul>

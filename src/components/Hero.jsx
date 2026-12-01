@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Copy, Check, Terminal, Folder, GitBranch } from "lucide-react";
+import { ArrowRight, Copy, Check, Terminal, Sparkles, GitBranch } from "lucide-react";
 import { mockImpactStats } from "../data/mock";
 
 const Hero = () => {
@@ -20,10 +20,10 @@ const Hero = () => {
   for (let i = 0; i < mockImpactStats.length; i++) {
     const stat = mockImpactStats[i];
     metricCards.push(
-      <div key={i} className="macos-metric-widget">
-        <div className="macos-metric-value">{stat.value}</div>
-        <div className="macos-metric-label">{stat.label}</div>
-        <div className="macos-metric-desc">{stat.description}</div>
+      <div key={i} className="ios-metric-widget ios-specular">
+        <div className="ios-metric-value">{stat.value}</div>
+        <div className="ios-metric-label">{stat.label}</div>
+        <div className="ios-metric-desc">{stat.description}</div>
       </div>,
     );
   }
@@ -34,112 +34,150 @@ const Hero = () => {
       <div className="hero-aura-2"></div>
 
       <div className="hero-content-wrapper">
-        {/* macOS Studio Window Frame */}
-        <div className="macos-window-frame">
-          {/* macOS Title Bar */}
-          <div className="macos-titlebar">
-            <div className="macos-traffic-lights">
-              <span className="macos-dot macos-dot-close" title="Close"></span>
-              <span className="macos-dot macos-dot-minimize" title="Minimize"></span>
-              <span className="macos-dot macos-dot-zoom" title="Zoom"></span>
+        {/* iOS 27 Spatial Glass Frame */}
+        <div className="ios-spatial-frame ios-specular">
+          {/* Dynamic Activity Top Bar */}
+          <div className="ios-sheet-topbar">
+            <div className="ios-live-pill">
+              <div className="status-dot-pulse"></div>
+              <span>Open to Opportunities</span>
             </div>
 
-            <div className="macos-titlebar-title">
-              <Folder size={13} className="macos-title-icon" />
-              <span>gokul-s — zsh — 80×24</span>
+            <div className="ios-topbar-center">
+              <Sparkles size={13} />
+              <span>gokul-s · portfolio</span>
             </div>
 
-            <div className="macos-titlebar-meta">
-              <GitBranch size={13} />
-              <span>git:(main)</span>
+            <div className="ios-topbar-chip">
+              <GitBranch size={12} />
+              <span>main</span>
             </div>
           </div>
 
-          {/* macOS Window Content (Split Grid) */}
-          <div className="macos-window-body">
-            {/* Left: Bio & Quick Actions */}
-            <div className="macos-intro-column">
-              <div className="macos-status-pill">
-                <div className="status-dot-pulse"></div>
+          {/* Spatial Hero Body */}
+          <div className="ios-hero-body">
+            {/* Left: Identity & Liquid Glass CTAs */}
+            <div className="ios-intro-column">
+              <div className="ios-eyebrow-pill">
                 <span>Available for Software Engineer / Full Stack Roles</span>
               </div>
 
-              <h1 className="macos-hero-title">
-                <span className="macos-title-gradient">GOKUL</span> <span className="macos-title-accent">S</span>
+              <h1 className="ios-hero-title">
+                <span className="ios-title-white">GOKUL</span>{" "}
+                <span className="ios-title-navy-ice">S</span>
               </h1>
 
-              <div className="macos-role-badge-row">
-                <span className="macos-role-pill">Full Stack Engineer</span>
-                <span className="macos-role-sub">· Systems & BPM</span>
+              <div className="ios-role-badge-row">
+                <span className="ios-role-pill">Full Stack Engineer</span>
+                <span className="ios-role-sub">· Systems & BPM</span>
               </div>
 
-              <p className="macos-hero-description">I design and engineer secure, scalable, and high-performance web applications. Specializing in end-to-end full-stack systems, declarative JSON case engines, fault-tolerant asynchronous queues, and enterprise process automation.</p>
+              <p className="ios-hero-description">
+                I design and engineer secure, scalable, and high-performance web applications.
+                Specializing in end-to-end full-stack systems, declarative JSON case engines,
+                fault-tolerant asynchronous queues, and enterprise process automation.
+              </p>
 
-              <div className="macos-cta-toolbar">
-                <button className="macos-btn-primary" onClick={() => scrollToSection("architecture")}>
-                  <Terminal size={17} />
+              <div className="ios-cta-toolbar">
+                <button className="ios-btn-primary" onClick={() => scrollToSection("architecture")}>
+                  <Terminal size={16} />
                   <span>Explore Architecture</span>
                   <ArrowRight size={15} />
                 </button>
 
-                <button className="macos-btn-glass" onClick={() => scrollToSection("projects")}>
+                <button className="ios-btn-glass" onClick={() => scrollToSection("projects")}>
                   <span>View Projects</span>
                 </button>
 
-                <button className="macos-btn-icon" onClick={copyEmail} title="Copy Email Address">
+                <button className="ios-btn-icon" onClick={copyEmail} title="Copy Email Address">
                   {copied ? (
                     <>
-                      <Check size={16} color="#d9fb06" />
-                      <span className="macos-copy-label">Copied</span>
+                      <Check size={16} />
+                      <span className="ios-copy-label">Copied</span>
                     </>
                   ) : (
                     <>
                       <Copy size={16} />
-                      <span className="macos-copy-label">Copy Mail</span>
+                      <span className="ios-copy-label">Copy Mail</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Right: Interactive Terminal Inspector Pane */}
-            <div className="macos-terminal-column">
-              <div className="macos-terminal-view">
-                <div className="terminal-line">
-                  <span className="term-prompt">➜</span> <span className="term-path">~/portfolio</span> <span className="term-branch">git:(main)</span> <span className="term-command">whoami</span>
+            {/* Right: iOS Control Center & System Profile Console */}
+            <div className="ios-console-column">
+              <div className="ios-control-telemetry">
+                <div className="ios-mini-tile">
+                  <div className="ios-mini-tile-label">Core Stack</div>
+                  <div className="ios-mini-tile-value">React 19 · Node</div>
                 </div>
-                <div className="term-output term-highlight">Gokul S — Full Stack & Workflow Systems Engineer</div>
+                <div className="ios-mini-tile">
+                  <div className="ios-mini-tile-label">Engine</div>
+                  <div className="ios-mini-tile-value">Camunda BPM</div>
+                </div>
+                <div className="ios-mini-tile">
+                  <div className="ios-mini-tile-label">Availability</div>
+                  <div className="ios-mini-tile-value">99.9% Uptime</div>
+                </div>
+              </div>
+
+              <div className="ios-terminal-view">
+                <div className="terminal-line">
+                  <span className="term-prompt">➜</span>{" "}
+                  <span className="term-path">~/portfolio</span>{" "}
+                  <span className="term-branch">git:(main)</span>{" "}
+                  <span className="term-command">whoami</span>
+                </div>
+                <div className="term-output term-highlight">
+                  Gokul S — Full Stack & Workflow Systems Engineer
+                </div>
 
                 <div className="terminal-line" style={{ marginTop: "14px" }}>
-                  <span className="term-prompt">➜</span> <span className="term-path">~/portfolio</span> <span className="term-branch">git:(main)</span> <span className="term-command">cat system_profile.json</span>
+                  <span className="term-prompt">➜</span>{" "}
+                  <span className="term-path">~/portfolio</span>{" "}
+                  <span className="term-branch">git:(main)</span>{" "}
+                  <span className="term-command">cat system_profile.json</span>
                 </div>
                 <div className="term-code-block">
                   <span className="term-bracket">&#123;</span>
                   <br />
-                  &nbsp;&nbsp;<span className="term-key">"role"</span>: <span className="term-string">"Software Developer 2"</span>,
+                  &nbsp;&nbsp;<span className="term-key">"role"</span>:{" "}
+                  <span className="term-string">"Software Developer 2"</span>,
                   <br />
-                  &nbsp;&nbsp;<span className="term-key">"stack"</span>: <span className="term-bracket">[</span>
-                  <span className="term-string">"React 19"</span>, <span className="term-string">"Node.js"</span>, <span className="term-string">"Mysql"</span>, <span className="term-string">"BullMQ"</span>,<span className="term-bracket">]</span>,
+                  &nbsp;&nbsp;<span className="term-key">"stack"</span>:{" "}
+                  <span className="term-bracket">[</span>
+                  <span className="term-string">"React 19"</span>,{" "}
+                  <span className="term-string">"Node.js"</span>,{" "}
+                  <span className="term-string">"MySQL"</span>,{" "}
+                  <span className="term-string">"BullMQ"</span>
+                  <span className="term-bracket">]</span>,
                   <br />
-                  &nbsp;&nbsp;<span className="term-key">"workflow"</span>: <span className="term-string">"Camunda BPM & JSON Case Engine"</span>,
+                  &nbsp;&nbsp;<span className="term-key">"workflow"</span>:{" "}
+                  <span className="term-string">"Camunda BPM & JSON Case Engine"</span>,
                   <br />
-                  &nbsp;&nbsp;<span className="term-key">"uptime"</span>: <span className="term-number">99.9</span>,
+                  &nbsp;&nbsp;<span className="term-key">"uptime"</span>:{" "}
+                  <span className="term-number">99.9</span>,
                   <br />
-                  &nbsp;&nbsp;<span className="term-key">"status"</span>: <span className="term-green">"● Open to Opportunities"</span>
+                  &nbsp;&nbsp;<span className="term-key">"status"</span>:{" "}
+                  <span className="term-green">"● Open to Opportunities"</span>
                   <br />
                   <span className="term-bracket">&#125;</span>
                 </div>
 
                 <div className="terminal-line" style={{ marginTop: "14px" }}>
-                  <span className="term-prompt">➜</span> <span className="term-path">~/portfolio</span> <span className="term-branch">git:(main)</span> <span className="term-cursor">█</span>
+                  <span className="term-prompt">➜</span>{" "}
+                  <span className="term-path">~/portfolio</span>{" "}
+                  <span className="term-branch">git:(main)</span>{" "}
+                  <span className="term-cursor">█</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* macOS Style Metrics Widgets */}
-        <div className="macos-metrics-bar">{metricCards}</div>
+        {/* iOS Home / Lock Screen Bento Metrics Widgets */}
+        <div className="ios-metrics-bar">{metricCards}</div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
+import { ExternalLink, Github, FolderGit2, Zap } from 'lucide-react';
 import { mockProjects } from '../data/mock';
 
 const Projects = () => {
@@ -19,7 +19,6 @@ const Projects = () => {
     }
   }
 
-  // Pre-build category buttons
   const categoryButtons = [];
   for (let i = 0; i < categories.length; i++) {
     const cat = categories[i];
@@ -34,7 +33,6 @@ const Projects = () => {
     );
   }
 
-  // Pre-build project cards
   const projectCards = [];
   for (let i = 0; i < filteredProjects.length; i++) {
     const project = filteredProjects[i];
@@ -55,7 +53,7 @@ const Projects = () => {
     }
 
     projectCards.push(
-      <div key={project.id || i} className="project-card-modern">
+      <div key={project.id || i} className="project-card-modern ios-specular">
         <div className="project-card-top">
           <span className="project-category-badge">
             {project.category || 'Engineering'}
@@ -69,7 +67,8 @@ const Projects = () => {
           <h3 className="project-card-title">{project.title}</h3>
           {project.highlight && (
             <div className="project-highlight-line">
-              ⚡ {project.highlight}
+              <Zap size={14} />
+              <span>{project.highlight}</span>
             </div>
           )}
           <p className="project-card-description">{project.description}</p>
@@ -121,9 +120,11 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* Filter Bar */}
-        <div className="projects-filter-bar">
-          {categoryButtons}
+        {/* iOS Segmented Filter Control */}
+        <div className="projects-filter-center">
+          <div className="projects-filter-bar" role="tablist" aria-label="Filter projects by category">
+            {categoryButtons}
+          </div>
         </div>
 
         {/* Projects Grid */}
